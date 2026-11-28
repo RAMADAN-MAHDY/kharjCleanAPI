@@ -1,122 +1,46 @@
-# khajAPI
+# خرج كلين API — نظام حجز خدمات تنظيف بمساعد ذكي | KharjClean API
 
-## وصف المشروع 
-يعتمد المشروع على تقنيات حديثة مثل **Node.js** و**Express.js** لإنشاء خادم API، و**MongoDB** لتخزين البيانات، مع دمج الذكاء الاصطناعي عبر **OpenAI API** لتقديم خدمة دردشة ذكية.
+واجهة خلفية (API) لمنصة حجز خدمات تنظيف في مدينة الخرج، مع شات بوت ذكاء اصطناعي ياخد الحجز من العميل باللهجة السعودية من غير أي تدخل يدوي.
 
----
-
-## المميزات الرئيسية
-- حماية وتأمين باستخدام **JWT** للتحقق من الهوية وتأمين الجلسات.
-- إدارة المستخدمين وطلبات الحجز مع تخزين تاريخ المحادثات.
-- دعم الدردشة الذكية التفاعلية مع العملاء.
-- تتبع وتحليل نقرات المستخدمين لتحسين تجربة الاستخدام.
-- تنظيم المسارات **API** بشكل واضح ومنظم.
-- تأمين الخادم ضد الهجمات الشائعة (**XSS، NoSQL Injection، DDoS**) باستخدام **helmet** و**xss-clean** و**rate-limit**.
-
----
-## دور الذكاء الاصطناعي في المشروع
-- تحليل رسائل العملاء وفهم محتواها.
-- استخراج بيانات الحجز بشكل ذكي (الخدمة، التاريخ، الموقع، رقم الجوال).
-- تقديم ردود تفاعلية ودقيقة باللهجة السعودية.
-- تسهيل تجربة الحجز بدون تدخل يدوي، حيث يقوم النظام بالتأكد من جميع البيانات المطلوبة قبل إتمام الاتفاق.
+Backend API for a cleaning-services booking platform in Al-Kharj, with an AI chatbot that completes bookings in Saudi dialect with no manual intervention.
 
 ---
 
-## التقنيات المستخدمة
-- **Node.js** + **Express.js**
-- **MongoDB**
-- **OpenAI API**
+## المشكلة والحل بالأرقام | Problem & Solution in Numbers
+
+**المشكلة:** الحجوزات كانت بتتم يدويًا برسايل متفرقة: بيانات ناقصة، ردود متأخرة، وحجوزات ضايعة.
+
+**الحل:** شات بوت بيفهم رسالة العميل ويكمّل الحجز لوحده:
+
+- **4 بيانات حجز بيستخرجها تلقائيًا** من الكلام: الخدمة، التاريخ، الموقع، رقم الجوال — وميأكدش الحجز إلا لما تكتمل كلها.
+- **ردود تفاعلية باللهجة السعودية** عبر OpenAI API، مع حفظ تاريخ المحادثة لكل عميل.
+- **4 طبقات حماية** على كل الطلبات: Helmet، منع XSS، منع NoSQL Injection، وRate Limiting ضد هجمات DDoS.
+- **تتبع نقرات المستخدمين** لتحسين تجربة الاستخدام.
+
+**Problem:** bookings were handled manually over scattered messages: missing details, slow replies, lost bookings.
+
+**Solution:** a chatbot that understands the customer and completes the booking itself: it auto-extracts 4 booking fields (service, date, location, phone) and never confirms until all are present, replies in Saudi dialect via the OpenAI API, keeps per-customer chat history, and sits behind 4 security layers (Helmet, XSS, NoSQL-injection sanitizing, rate limiting), plus click analytics.
+
+---
+
+## التقنيات | Tech Stack
+
+- **Node.js + Express.js**
+- **MongoDB + Mongoose**
+- **OpenAI API** للدردشة الذكية
 - **JWT Authentication**
-- **Helmet, XSS-Clean, Rate-Limit** (لحماية التطبيق)
-- **dotenv** لإدارة المتغيرات البيئية
+- **Helmet, XSS-Clean, Mongo-Sanitize, Rate-Limit** للحماية
 
----
+## التشغيل محليًا | Run Locally
 
-## كيفية التكامل وتشغيل المشروع
-
-### المتطلبات الأساسية
-- Node.js مثبت على الجهاز.
-- قاعدة بيانات MongoDB (يمكن استخدام **MongoDB Atlas** أو تثبيت محلي).
-- مفتاح API من OpenAI.
-
-### خطوات التشغيل
-1. **نسخ المشروع:**
-   ```bash
-   git clone <REPO_URL>
-   cd khajAPI
-```
-````
-
-2. **إعداد المتغيرات البيئية:**
-   أنشئ ملف `.env` في جذر المشروع وأضف:
-
-   ```env
-   OPENAI_API_KEY="مفتاح_الAPI_الخاصة_بك"
-   MONGODB_URI="رابط_الاتصال_بقاعدة_البيانات"
-   JWT_SECRET="مفتاح_سري_لتوليد_الرموز"
-   ```
-
-3. **تثبيت الحزم:**
-
-   ```bash
-   npm install
-   ```
-
-4. **تشغيل الخادم:**
-
-   ```bash
-   node index.js
-   ```
-
-   أو:
-
-   ```bash
-   nodemon index.js
-   ```
-
-5. **الوصول إلى الـ API:**
-
-   * `/chat` للدردشة الذكية.
-   * `/analyze` لتحليل المحادثات.
-   * `/users` لإدارة المستخدمين.
-
----
-
-## مثال لرد API
-
-```json
-{
-  "reply": "هلا فيك! 😊 وش نوع الخدمة اللي تبغاها؟",
-  "token": "eyJhbGciOiJIUzI1..."
-}
+```bash
+npm install
+# أنشئ ملف .env فيه: MONGO_URI و OPENAI_API_KEY و JWT_SECRET
+npm run dev
 ```
 
----
+## أهم المسارات | Main Endpoints
 
-## هيكل المشروع (Architecture)
-
-![Architecture](./assets/Chatbot Architecture Diagram (6).png)
-
----
-
-## هيكلية الملفات
-
-* `index.js`: نقطة الدخول وضبط الخادم.
-* `db.js`: الاتصال بقاعدة البيانات.
-* `middleware/authMiddleware.js`: التحقق من التوكن وتأمين الجلسات.
-* `routes/`: يحتوي على مسارات API المختلفة.
-* `controllers/`: يحتوي على منطق التعامل مع الطلبات.
-* `models/`: نماذج البيانات.
-* `utils/jwt.js`: توليد والتحقق من JWT.
-
----
-
-## ملاحظات هامة
-
-* تأكد من أن قاعدة البيانات متصلة بشكل صحيح.
-* تأكد من صحة مفاتيح API والمتغيرات البيئية.
-* استخدم أدوات مثل **Postman** لاختبار نقاط النهاية API.
-
-```
-
----
+- `POST /api/chat` — الدردشة الذكية واستكمال الحجز
+- إدارة المستخدمين وطلبات الحجز مع تخزين تاريخ المحادثات
+- تتبع وتحليل نقرات المستخدمين
